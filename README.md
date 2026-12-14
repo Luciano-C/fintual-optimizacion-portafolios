@@ -3,11 +3,11 @@
 Servicio REST en Python que recibe los retornos diarios de un conjunto de activos y entrega
 los **pesos del portafolio óptimo**, dado un nivel máximo de riesgo y un peso máximo por activo.
 
-**Servicio desplegado:** `https://<SERVICE_URL>/optimize-portfolio` *(se completa después del deploy)*
-**Documentación interactiva:** `https://<SERVICE_URL>/docs`
+**Servicio desplegado:** `https://fintual-optimizacion-portafolios-117364908109.us-central1.run.app/optimize-portfolio`
+**Documentación interactiva:** https://fintual-optimizacion-portafolios-117364908109.us-central1.run.app/docs
 
 ```bash
-curl -X POST https://<SERVICE_URL>/optimize-portfolio \
+curl -X POST https://fintual-optimizacion-portafolios-117364908109.us-central1.run.app/optimize-portfolio \
   -H "Content-Type: multipart/form-data" \
   -F "file=@data/returns.csv" \
   -F "risk_level=0.15" \
@@ -163,10 +163,8 @@ ARCHITECTURE.md  # Pregunta 2: propuesta de arquitectura para producción
 
 ## Deploy
 
-*(Pendiente: la URL pública se agregará al inicio de este README una vez desplegado.)*
-
 El servicio se despliega en **Google Cloud Run** con deploy continuo desde este repositorio:
-Cloud Build construye la imagen a partir del `Dockerfile` en cada push a `main` y Cloud Run
+Cloud Build construye la imagen a partir del `Dockerfile` en cada push a `master` y Cloud Run
 publica la nueva versión. El servicio usa acceso público para que pueda probarse sin
 credenciales.
 

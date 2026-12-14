@@ -3,10 +3,17 @@
 from typing import Annotated
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import RedirectResponse
 
 from app.optimizer import OptimizationError, load_returns, optimize_portfolio
 
 app = FastAPI(title="Portfolio Optimizer")
+
+
+# Send visitors of the base URL to the interactive docs instead of a 404.
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/docs")
 
 
 # A plain `def` (not `async def`) makes FastAPI run this in a worker thread,

@@ -25,6 +25,12 @@ def portfolio_volatility(weights: dict[str, float]) -> float:
     return float(np.sqrt(w @ returns.cov().to_numpy() @ w * TRADING_DAYS_PER_YEAR))
 
 
+def test_root_redirects_to_docs():
+    response = client.get("/", follow_redirects=False)
+    assert response.status_code == 307
+    assert response.headers["location"] == "/docs"
+
+
 def test_example_request_from_the_spec():
     response = post(1.0, 0.15)
     assert response.status_code == 200
