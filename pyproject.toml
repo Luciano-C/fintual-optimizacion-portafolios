@@ -1,0 +1,21 @@
+[project]
+name = "portfolio-optimizer"
+version = "0.1.0"
+description = "REST API that computes an optimal (mean-variance) portfolio from daily returns"
+requires-python = ">=3.12"
+dependencies = [
+    "cvxpy>=1.9.4",
+    "fastapi>=0.168.0",
+    "pandas>=3.1.2",
+    "python-multipart>=0.0.34",
+    "uvicorn>=0.57.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
